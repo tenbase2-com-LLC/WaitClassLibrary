@@ -1,29 +1,27 @@
-# WaitClassLibrary
+# WaitLibrary for JDE
 
 ## Setup
 
-### Add DebugLibrary.jar to the JDE Project Classpath
+1. Add `WaitLibrary.jar` to the JDE Project Classpath.
 
-Add the `DebugLibrary.jar` file to the JDE Project Classpath.
+2. Add the import statement:
 
-### Add the Import Statement
+   ```java
+   import WaitLibrary.*;
+   ```
 
-```java
-import DebugLibrary.*;
-```
+3. Add the `WaitCapability` to an Agent or Capability:
 
-### Add the DebugCapability to an Agent or Capability
+   ```
+   #has capability WaitCapability wc;
+   ```
 
-```
-#has capability DebugCapability dc;
-```
+4. Add the Wait method to the Agent:
 
-### Add the SetDebug Code to the Agent
-
-```java
-public void SetDebug(boolean bDebug1)
-{
-    bDebug = bDebug1;
-    postEvent(dc.sde.post(bDebug1));
-}
-```
+   ```java
+   public void Wait(double dValue1)
+   {
+       postEvent(wc.we.post(dValue1));
+       mutex.threadWait();
+   }
+   ```
