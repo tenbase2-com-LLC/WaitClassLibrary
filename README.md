@@ -1,4 +1,4 @@
-# WaitLibrary for JDE
+# WaitClassLibrary for JDE
 
 ## Setup
 
